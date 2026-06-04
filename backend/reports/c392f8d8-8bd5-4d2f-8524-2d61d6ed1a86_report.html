@@ -1,0 +1,337 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AIGC 检测报告 - Precision Analytical System</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#1890ff',
+            'danger': '#f5222d',
+            'warning': '#faad14',
+            'surface': '#f7f9fc',
+            'border-light': '#e8e8e8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Microsoft YaHei', 'sans-serif'],
+          },
+          borderRadius: {
+            'none': '0',
+            'sm': '4px',
+            DEFAULT: '4px',
+          }
+        }
+      }
+    }
+</script>
+<style>
+    body {
+      background-color: #f0f2f5;
+      color: #333;
+    }
+    .report-container {
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background-color: #1890ff;
+      margin-right: 8px;
+      border-radius: 2px;
+    }
+    .card {
+      background: #fafafa;
+      border: 1px solid #f0f0f0;
+      border-radius: 4px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+    .watermark {
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 48px;
+      color: rgba(0, 0, 0, 0.03);
+      pointer-events: none;
+      white-space: nowrap;
+      font-weight: bold;
+      z-index: 10;
+    }
+    .ring-chart-container {
+      position: relative;
+      width: 160px;
+      height: 160px;
+    }
+    .distribution-bar {
+      display: flex;
+      gap: 4px;
+      height: 12px;
+      width: 100%;
+    }
+    .dist-segment {
+      flex: 1;
+      border-radius: 1px;
+    }
+    .bg-danger {
+      background-color: #f5222d;
+    }
+    .bg-warning {
+      background-color: #faad14;
+    }
+    .text-danger {
+      color: #f5222d;
+    }
+    .border-danger {
+      border-color: #f5222d;
+    }
+    .bg-gray-200 {
+      background-color: #e5e7eb;
+    }
+</style>
+</head>
+<body class="font-sans">
+<div class="report-container">
+<!-- Watermark -->
+<div class="watermark">智心AI检测</div>
+<!-- Header Info -->
+<section class="mb-8">
+<div class="flex justify-between items-start mb-4">
+<h2 class="section-title">基本信息</h2>
+<span class="text-xs text-gray-400">报告编号：<span class="text-danger">AGC392F8D8-8BD5-4D2F-8</span></span>
+</div>
+<div class="grid grid-cols-2 gap-y-2 text-sm text-gray-600">
+<div>
+<span class="text-gray-400">检测文献：</span>
+<span class="font-medium">从技术辅助到范式重构：人工智能赋能数学教学研究的进展、反思与展望(1).docx</span>
+</div>
+<div>
+<span class="text-gray-400">字符数：</span>
+<span>3833</span>
+</div>
+<div>
+<span class="text-gray-400">文档作者：</span>
+<span>--</span>
+</div>
+<div>
+<span class="text-gray-400">检测时间：</span>
+<span>2026-05-29 23:07:03</span>
+</div>
+</div>
+</section>
+<!-- Detection Conclusion -->
+<section>
+<h2 class="section-title">检测结论</h2>
+<div class="card flex items-center justify-between">
+<div class="flex items-center space-x-8">
+<div class="ring-chart-container flex items-center justify-center">
+<div class="w-full h-full rounded-full border-[14px] border-danger relative flex items-center justify-center" style="border-right-color: #faad14; border-bottom-color: #f0f0f0;">
+<div class="text-center">
+<p class="text-[10px] text-gray-400">AIGC值</p>
+<p class="text-xl font-bold text-danger">16.50%</p>
+</div>
+</div>
+<div class="absolute -top-8 left-1/2 -translate-x-1/2 text-[10px] text-gray-500 whitespace-nowrap">人工特征<br/>82.18%</div>
+<div class="absolute -bottom-8 left-4 text-[10px] text-gray-500 whitespace-nowrap">重度疑似<br/>16.50%</div>
+<div class="absolute -bottom-8 right-4 text-[10px] text-gray-500 whitespace-nowrap">轻度疑似<br/>1.32%</div>
+</div>
+<div class="flex-1 ml-12">
+<div class="flex items-baseline justify-between mb-4 border-b border-gray-200 pb-2">
+<span class="text-gray-700 font-bold">疑似AIGC全文占比</span>
+<span class="text-2xl font-bold text-danger">16.5%</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center">
+<span class="w-3 h-3 bg-danger mr-2"></span>
+<span class="text-gray-600">重度疑似占比 (计入疑似AIGC 全文占比)</span>
+</div>
+<span class="font-bold">16.50%</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center">
+<span class="w-3 h-3 bg-warning mr-2"></span>
+<span class="text-gray-600">轻度疑似占比 (不计入疑似AIGC 全文占比)</span>
+</div>
+<span class="font-bold">1.32%</span>
+</div>
+</div>
+<div class="mt-6 p-3 bg-white border border-gray-100 text-[11px] text-gray-400 italic">
+              注：疑似 AIGC 全文占比=重度疑似占比<br/>
+              轻度疑似占比仅供参考，不计入疑似 AIGC 全文占比
+            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- Fragment Distribution -->
+<section class="mb-8">
+<h2 class="section-title">疑似AIGC片段分布</h2>
+<div class="distribution-bar mb-4">
+<div class="dist-segment bg-danger"></div>
+<div class="dist-segment bg-warning"></div>
+<div class="dist-segment bg-gray-200"></div>
+<div class="dist-segment bg-gray-200"></div>
+<div class="dist-segment bg-gray-200"></div>
+<div class="dist-segment bg-gray-200"></div>
+<div class="dist-segment bg-gray-200"></div>
+<div class="dist-segment bg-gray-200"></div>
+<div class="dist-segment bg-gray-200"></div>
+<div class="dist-segment bg-gray-200"></div>
+</div>
+<div class="flex space-x-8 text-xs text-gray-500">
+<div class="flex items-center"><span class="w-3 h-3 bg-danger mr-1"></span>重度疑似</div>
+<div class="flex items-center"><span class="w-3 h-3 bg-warning mr-1"></span>轻度疑似 (不计入AIGC结果统计)</div>
+<div class="flex items-center"><span class="w-3 h-3 bg-gray-200 mr-1"></span>不予标识部分</div>
+</div>
+</section>
+<!-- Result Table -->
+<section class="mb-8">
+<h2 class="section-title">结果分布</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead>
+<tr class="bg-blue-50/50 text-gray-500 border-b border-gray-100">
+<th class="py-3 px-4 font-medium text-center">序号</th>
+<th class="py-3 px-4 font-medium">片段</th>
+<th class="py-3 px-4 font-medium text-center">疑似AIGC概率</th>
+<th class="py-3 px-4 font-medium">疑似程度</th>
+</tr>
+</thead>
+<tbody class="text-gray-600">
+<tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                <td class="py-2 px-4 text-center">1</td>
+                <td class="py-2 px-4">翻看文献就能发现，2023年以来相关研究井喷，讨论的话题从智...</td>
+                <td class="py-2 px-4 text-center font-medium">45.00%</td>
+                <td class="py-2 px-4">
+                    <div class="flex items-center">
+                        <div class="w-16 h-4 bg-warning mr-2"></div>
+                        <span class="text-xs text-gray-500">轻度疑似</span>
+                    </div>
+                </td>
+            </tr>
+<tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                <td class="py-2 px-4 text-center">2</td>
+                <td class="py-2 px-4">关键词：人工智能；数学教学；个性化学习；教师角色；认知外包；...</td>
+                <td class="py-2 px-4 text-center font-medium">43.00%</td>
+                <td class="py-2 px-4">
+                    <div class="flex items-center">
+                        <div class="w-16 h-4 bg-warning mr-2"></div>
+                        <span class="text-xs text-gray-500">轻度疑似</span>
+                    </div>
+                </td>
+            </tr>
+<tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                <td class="py-2 px-4 text-center">3</td>
+                <td class="py-2 px-4">近五年，深度学习和大语言模型冒头，给老问题注入了新的变数</td>
+                <td class="py-2 px-4 text-center font-medium">56.00%</td>
+                <td class="py-2 px-4">
+                    <div class="flex items-center">
+                        <div class="w-16 h-4 bg-warning mr-2"></div>
+                        <span class="text-xs text-gray-500">轻度疑似</span>
+                    </div>
+                </td>
+            </tr>
+<tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                <td class="py-2 px-4 text-center">4</td>
+                <td class="py-2 px-4">在我看来，AI助教并不单纯是个效率问题，它搅动的是课堂里的权...</td>
+                <td class="py-2 px-4 text-center font-medium">43.00%</td>
+                <td class="py-2 px-4">
+                    <div class="flex items-center">
+                        <div class="w-16 h-4 bg-warning mr-2"></div>
+                        <span class="text-xs text-gray-500">轻度疑似</span>
+                    </div>
+                </td>
+            </tr>
+<tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                <td class="py-2 px-4 text-center">5</td>
+                <td class="py-2 px-4">2025年初，《教育强国建设规划纲要 （20242035年）...</td>
+                <td class="py-2 px-4 text-center font-medium">51.00%</td>
+                <td class="py-2 px-4">
+                    <div class="flex items-center">
+                        <div class="w-16 h-4 bg-warning mr-2"></div>
+                        <span class="text-xs text-gray-500">轻度疑似</span>
+                    </div>
+                </td>
+            </tr>
+<tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                <td class="py-2 px-4 text-center">6</td>
+                <td class="py-2 px-4">随后，2026年4月教育部等五部门联合印发的《人工智能教育行...</td>
+                <td class="py-2 px-4 text-center font-medium">42.00%</td>
+                <td class="py-2 px-4">
+                    <div class="flex items-center">
+                        <div class="w-16 h-4 bg-warning mr-2"></div>
+                        <span class="text-xs text-gray-500">轻度疑似</span>
+                    </div>
+                </td>
+            </tr>
+<tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                <td class="py-2 px-4 text-center">7</td>
+                <td class="py-2 px-4">2025年5月，华中师范大学发布的盘龙系统，依托多模态大模型...</td>
+                <td class="py-2 px-4 text-center font-medium">46.00%</td>
+                <td class="py-2 px-4">
+                    <div class="flex items-center">
+                        <div class="w-16 h-4 bg-warning mr-2"></div>
+                        <span class="text-xs text-gray-500">轻度疑似</span>
+                    </div>
+                </td>
+            </tr>
+<tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                <td class="py-2 px-4 text-center">8</td>
+                <td class="py-2 px-4">与此同时，商业力量的介入更为激进：百度的AI伴学、学而思的九...</td>
+                <td class="py-2 px-4 text-center font-medium">43.00%</td>
+                <td class="py-2 px-4">
+                    <div class="flex items-center">
+                        <div class="w-16 h-4 bg-warning mr-2"></div>
+                        <span class="text-xs text-gray-500">轻度疑似</span>
+                    </div>
+                </td>
+            </tr>
+<tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                <td class="py-2 px-4 text-center">9</td>
+                <td class="py-2 px-4">更令人担忧的是，绝大多数研究依赖问卷与访谈这类自我报告数据，...</td>
+                <td class="py-2 px-4 text-center font-medium">47.00%</td>
+                <td class="py-2 px-4">
+                    <div class="flex items-center">
+                        <div class="w-16 h-4 bg-warning mr-2"></div>
+                        <span class="text-xs text-gray-500">轻度疑似</span>
+                    </div>
+                </td>
+            </tr>
+</tbody>
+</table>
+</div>
+</section>
+<!-- Explanatory Notes -->
+<section class="mt-12 border-t pt-6">
+<h2 class="section-title">说明</h2>
+<div class="text-sm text-gray-500 leading-relaxed space-y-1">
+<p>1.疑似 AIGC 全文占比=重度疑似占比</p>
+<p>2.重度疑似占比=重度疑似AIGC生成的字符数/全文总字符数</p>
+<p>3.轻度疑似占比=轻度疑似AIGC生成的字符数/全文总字符数</p>
+<p>4.红色文字表示重度疑似，黄色表示轻度疑似</p>
+</div>
+</section>
+</div>
+</body>
+</html>

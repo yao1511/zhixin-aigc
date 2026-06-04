@@ -1,0 +1,39 @@
+{
+  "total_detections": 3,
+  "total_files_processed": 3,
+  "total_word_count": 11499,
+  "detections": [
+    {
+      "id": "DET202605302243380000",
+      "timestamp": "2026-05-30T22:43:38.355198",
+      "filename": "从技术辅助到范式重构：人工智能赋能数学教学研究的进展、反思与展望(1).docx",
+      "word_count": 3833,
+      "aigc_rate": 16.5,
+      "client_ip": null,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Sa",
+      "date": "2026-05-30"
+    },
+    {
+      "id": "DET202605302247410001",
+      "timestamp": "2026-05-30T22:47:41.993620",
+      "filename": "从技术辅助到范式重构：人工智能赋能数学教学研究的进展、反思与展望(1).docx",
+      "word_count": 3833,
+      "aigc_rate": 16.5,
+      "client_ip": null,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Sa",
+      "date": "2026-05-30"
+    },
+    {
+      "id": "DET202605302251200002",
+      "timestamp": "2026-05-30T22:51:20.884243",
+      "filename": "从技术辅助到范式重构：人工智能赋能数学教学研究的进展、反思与展望(1).docx",
+      "word_count": 3833,
+      "aigc_rate": 16.5,
+      "client_ip": null,
+      "user_agent": "Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/148.0.0.0 Sa",
+      "date": "2026-05-30"
+    }
+  ],
+  "first_record": "2026-05-30T22:37:32.214496",
+  "last_updated": "2026-05-30T22:51:20.884243"
+}

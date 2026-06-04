@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+
+<html lang="zh-CN"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>AIGC 检测报告 - Precision Analytical System</title>
+<!-- Tailwind CSS CDN -->
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            'primary': '#1890ff',
+            'danger': '#f5222d',
+            'warning': '#faad14',
+            'surface': '#f7f9fc',
+            'border-light': '#e8e8e8',
+          },
+          fontFamily: {
+            sans: ['Inter', 'Microsoft YaHei', 'sans-serif'],
+          },
+          borderRadius: {
+            'none': '0',
+            'sm': '4px',
+            DEFAULT: '4px',
+          }
+        }
+      }
+    }
+  </script>
+<style data-purpose="layout">
+    body {
+      background-color: #f0f2f5;
+      color: #333;
+    }
+    .report-container {
+      max-width: 800px;
+      margin: 20px auto;
+      background: white;
+      padding: 24px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+      position: relative;
+      overflow: hidden;
+    }
+    .section-title {
+      display: flex;
+      align-items: center;
+      font-size: 16px;
+      font-weight: 600;
+      margin-bottom: 16px;
+    }
+    .section-title::before {
+      content: "";
+      display: inline-block;
+      width: 4px;
+      height: 16px;
+      background-color: #1890ff;
+      margin-right: 8px;
+      border-radius: 2px;
+    }
+    .card {
+      background: #fafafa;
+      border: 1px solid #f0f0f0;
+      border-radius: 4px;
+      padding: 20px;
+      margin-bottom: 24px;
+    }
+  </style>
+<style data-purpose="components">
+    /* Chart Styles */
+    .ring-chart-container {
+      position: relative;
+      width: 160px;
+      height: 160px;
+    }
+    .watermark {
+      position: absolute;
+      top: 60%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-30deg);
+      font-size: 48px;
+      color: rgba(0, 0, 0, 0.03);
+      pointer-events: none;
+      white-space: nowrap;
+      font-weight: bold;
+      z-index: 10;
+    }
+    /* Distribution Bar */
+    .distribution-bar {
+      display: flex;
+      gap: 4px;
+      height: 12px;
+      width: 100%;
+    }
+    .dist-segment {
+      flex: 1;
+      border-radius: 1px;
+    }
+  </style>
+</head>
+<body class="font-sans">
+<div class="report-container">
+<!-- Watermark -->
+<div class="watermark">大雅AIGC检测</div>
+<!-- BEGIN: HeaderInfo -->
+<section class="mb-8" data-purpose="report-header">
+<div class="flex justify-between items-start mb-4">
+<h2 class="section-title">基本信息</h2>
+<span class="text-xs text-gray-400">报告编号：<span class="text-danger">AG202605296265491FE8E4CBA0</span></span>
+</div>
+<div class="grid grid-cols-2 gap-y-2 text-sm text-gray-600">
+<div>
+<span class="text-gray-400">检测文献：</span>
+<span class="font-medium">从技术辅助到范式重构：人工智能赋能数学教学研究的进展、反思与展望(1)</span>
+</div>
+<div>
+<span class="text-gray-400">字符数：</span>
+<span>4178</span>
+</div>
+<div>
+<span class="text-gray-400">文档作者：</span>
+<span>1</span>
+</div>
+<div>
+<span class="text-gray-400">检测时间：</span>
+<span>2026-05-29 10:45:08</span>
+</div>
+</div>
+</section>
+<!-- END: HeaderInfo -->
+<!-- BEGIN: DetectionConclusion -->
+<section data-purpose="detection-conclusion">
+<h2 class="section-title">检测结论</h2>
+<div class="card flex items-center justify-between">
+<!-- Ring Chart Representation -->
+<div class="flex items-center space-x-8">
+<div class="ring-chart-container flex items-center justify-center">
+<!-- Simple CSS Circular Visualization -->
+<div class="w-full h-full rounded-full border-[14px] border-danger relative flex items-center justify-center" style="border-right-color: #faad14; border-bottom-color: #f0f0f0;">
+<div class="text-center">
+<p class="text-[10px] text-gray-400">AIGC值</p>
+<p class="text-xl font-bold text-danger">90.50%</p>
+</div>
+</div>
+<!-- Labels around the chart -->
+<div class="absolute -top-4 left-1/2 -translate-x-1/2 text-[10px] text-gray-500">人工特征<br/>2.15%</div>
+<div class="absolute -bottom-4 left-4 text-[10px] text-gray-500">重度疑似<br/>90.50%</div>
+<div class="absolute -bottom-4 right-4 text-[10px] text-gray-500">轻度疑似<br/>7.35%</div>
+</div>
+<div class="flex-1 ml-12">
+<div class="flex items-baseline justify-between mb-4 border-b border-gray-200 pb-2">
+<span class="text-gray-700 font-bold">疑似AIGC全文占比</span>
+<span class="text-2xl font-bold text-danger">90.5%</span>
+</div>
+<div class="space-y-3">
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center">
+<span class="w-3 h-3 bg-danger mr-2"></span>
+<span class="text-gray-600">重度疑似占比 (计入疑似AIGC 全文占比)</span>
+</div>
+<span class="font-bold">90.5%</span>
+</div>
+<div class="flex items-center justify-between text-sm">
+<div class="flex items-center">
+<span class="w-3 h-3 bg-warning mr-2"></span>
+<span class="text-gray-600">轻度疑似占比 (不计入疑似AIGC 全文占比)</span>
+</div>
+<span class="font-bold">7.35%</span>
+</div>
+</div>
+<div class="mt-6 p-3 bg-white border border-gray-100 text-[11px] text-gray-400 italic">
+              注：疑似 AIGC 全文占比=重度疑似占比<br/>
+              轻度疑似占比仅供参考，不计入疑似 AIGC 全文占比
+            </div>
+</div>
+</div>
+</div>
+</section>
+<!-- END: DetectionConclusion -->
+<!-- BEGIN: FragmentDistribution -->
+<section class="mb-8" data-purpose="fragment-distribution">
+<h2 class="section-title">疑似AIGC片段分布</h2>
+<div class="distribution-bar mb-4">
+<!-- Visualization of the colored segments -->
+<div class="dist-segment bg-danger" style="flex: 2;"></div>
+<div class="dist-segment bg-danger" style="flex: 2;"></div>
+<div class="dist-segment bg-danger" style="flex: 2;"></div>
+<div class="dist-segment bg-danger" style="flex: 2;"></div>
+<div class="dist-segment bg-danger" style="flex: 2;"></div>
+<div class="dist-segment bg-danger" style="flex: 2;"></div>
+<div class="dist-segment bg-warning" style="flex: 2;"></div>
+<div class="dist-segment bg-danger" style="flex: 2;"></div>
+<div class="dist-segment bg-danger" style="flex: 2;"></div>
+<div class="dist-segment bg-danger" style="flex: 2;"></div>
+<div class="dist-segment bg-danger" style="flex: 2;"></div>
+</div>
+<div class="flex space-x-8 text-xs text-gray-500">
+<div class="flex items-center"><span class="w-3 h-3 bg-danger mr-1"></span>重度疑似</div>
+<div class="flex items-center"><span class="w-3 h-3 bg-warning mr-1"></span>轻度疑似 (不计入AIGC结果统计)</div>
+<div class="flex items-center"><span class="w-3 h-3 bg-gray-200 mr-1"></span>不予标识部分</div>
+</div>
+</section>
+<!-- END: FragmentDistribution -->
+<!-- BEGIN: ResultTable -->
+<section class="mb-8" data-purpose="result-distribution-table">
+<h2 class="section-title">结果分布</h2>
+<div class="overflow-x-auto">
+<table class="w-full text-left text-sm border-collapse">
+<thead>
+<tr class="bg-blue-50/50 text-gray-500 border-b border-gray-100">
+<th class="py-3 px-4 font-medium text-center">序号</th>
+<th class="py-3 px-4 font-medium">片段</th>
+<th class="py-3 px-4 font-medium text-center">疑似AIGC概率</th>
+<th class="py-3 px-4 font-medium">疑似程度</th>
+</tr>
+</thead>
+<tbody class="text-gray-600">
+<!-- Row 1-6 High Risk -->
+<script data-purpose="table-data-gen">
+              const fragments = [
+                {id: 1, prob: '98.97%', risk: 'danger'},
+                {id: 2, prob: '98.44%', risk: 'danger'},
+                {id: 3, prob: '95.68%', risk: 'danger'},
+                {id: 4, prob: '97.69%', risk: 'danger'},
+                {id: 5, prob: '97.22%', risk: 'danger'},
+                {id: 6, prob: '97.8%', risk: 'danger'},
+                {id: 7, prob: '72.01%', risk: 'warning'},
+                {id: 8, prob: '97.44%', risk: 'danger'},
+                {id: 9, prob: '97.11%', risk: 'danger'},
+                {id: 10, prob: '97.3%', risk: 'danger'},
+                {id: 11, prob: '98.73%', risk: 'danger'}
+              ];
+
+              fragments.forEach(f => {
+                document.write(`
+                  <tr class="border-b border-gray-50 hover:bg-gray-50 transition-colors">
+                    <td class="py-2 px-4 text-center">${f.id}</td>
+                    <td class="py-2 px-4">疑似AIGC片段${f.id}</td>
+                    <td class="py-2 px-4 text-center font-medium">${f.prob}</td>
+                    <td class="py-2 px-4">
+                      <div class="w-16 h-4 bg-${f.risk}"></div>
+                    </td>
+                  </tr>
+                `);
+              });
+            </script>
+</tbody>
+</table>
+</div>
+</section>
+<!-- END: ResultTable -->
+<!-- BEGIN: ExplanatoryNotes -->
+<section class="mt-12 border-t pt-6" data-purpose="explanatory-notes">
+<h2 class="section-title">说明</h2>
+<div class="text-sm text-gray-500 leading-relaxed space-y-1">
+<p>1.疑似 AIGC 全文占比=重度疑似占比</p>
+<p>2.重度疑似占比=重度疑似AIGC生成的字符数/全文总字符数</p>
+<p>3.轻度疑似占比=轻度疑似AIGC生成的字符数/全文总字符数</p>
+<p>4.红色文字表示重度疑似，黄色表示轻度疑似</p>
+</div>
+</section>
+<!-- END: ExplanatoryNotes -->
+</div>
+</body></html>

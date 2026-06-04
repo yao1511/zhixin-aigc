@@ -1,0 +1,15 @@
+[Unit]
+Description=智心AIGC检测系统后端服务
+After=network.target
+
+[Service]
+Type=simple
+User=root
+WorkingDirectory=/opt/zhixin-aigc/backend
+ExecStart=/usr/bin/python3.11 -m uvicorn app.main:app --host 0.0.0.0 --port 8000
+Restart=always
+RestartSec=5
+Environment=PYTHONUNBUFFERED=1
+
+[Install]
+WantedBy=multi-user.target
